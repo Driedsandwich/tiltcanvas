@@ -1,0 +1,63 @@
+{
+  "name": "tiltcanvas",
+  "version": "1.0.0",
+  "description": "Turn a picture into a playable marble terrain.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "bin": {
+    "tiltcanvas": "bin/tiltcanvas.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/core/index.d.ts",
+      "import": "./lib/core/index.js"
+    },
+    "./schema": "./schema/level.schema.json"
+  },
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build:lib": "tsc -p tsconfig.lib.json",
+    "prepare": "npm run build:lib",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run build:lib && npm run samples && vite build",
+    "test": "vitest run",
+    "samples": "node scripts/samples.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "fflate": "^0.8.2",
+    "sharp": "^0.35.6",
+    "three": "^0.179.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/three": "^0.179.0",
+    "ajv": "^8.17.1",
+    "typescript": "~5.9.3",
+    "vite": "^6.4.0",
+    "vitest": "~4.1.12"
+  },
+  "files": [
+    "bin",
+    "mcp",
+    "lib",
+    "src",
+    "schema",
+    "tests",
+    "dist",
+    "index.html",
+    "llms.txt",
+    "NOTES.md",
+    "tsconfig*.json",
+    "scripts",
+    "public",
+    "vite.config.ts",
+    "third-party"
+  ]
+}

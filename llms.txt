@@ -1,0 +1,16 @@
+# TiltCanvas
+
+> TiltCanvas turns a local picture into a playable 3D marble level with browser or Node depth inference.
+
+## Project
+
+- [README](README.md) — setup, game controls, CLI, MCP, and the core library.
+- [Level v1 schema](schema/level.schema.json) — version, square grid, quantized heights, coordinates, friction, par time, and source credit.
+
+## Interfaces
+
+- CLI — `node bin/tiltcanvas.mjs level picture.png -o level.json` or `node bin/tiltcanvas.mjs check level.json`.
+- Local MCP stdio — `node mcp/server.mjs`. Tools are `image_to_level {path}`, `check_level {level}`, and `repair_level {level}`.
+- Tests — `npm test`. Set `TILTCANVAS_SKIP_MODEL=1` to skip the test that runs the real model.
+
+Model weights download from Hugging Face. Picture inference stays on the device.

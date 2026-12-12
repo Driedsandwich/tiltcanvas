@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TiltCanvas Level v1",
+  "description": "Versioned terrain. Consumers also enforce heights.length = size², grid bounds for start/goal, and different start and goal coordinates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "size", "heights", "start", "goal", "friction", "parTime", "sourceCredit"],
+  "properties": {
+    "version": { "const": 1 },
+    "size": { "type": "integer", "minimum": 2, "maximum": 256 },
+    "heights": {
+      "description": "Row-major rounded integers. Divide by 4096 to get height in units of board width.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 65536,
+      "items": { "type": "integer", "minimum": 0, "maximum": 16384 }
+    },
+    "start": { "$ref": "#/definitions/point" },
+    "goal": { "$ref": "#/definitions/point" },
+    "friction": { "type": "number", "minimum": 0, "maximum": 5 },
+    "parTime": { "type": "number", "minimum": 1, "maximum": 3600 },
+    "sourceCredit": { "type": "string", "maxLength": 240 }
+  },
+  "definitions": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "z"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "z": { "type": "integer", "minimum": 0, "maximum": 255 }
+      }
+    }
+  }
+}
