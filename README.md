@@ -1,5 +1,7 @@
 # TiltCanvas
 
+**[Play it](https://driedsandwich.github.io/tiltcanvas/) · [Demo video](https://youtu.be/ESVNlpac_BQ)**
+
 Drop a picture into TiltCanvas and the browser turns it into a 3D marble run. A local depth model estimates the shape of the scene, TiltCanvas finds a summit and a goal, and a route check repairs terrain that would otherwise trap the marble. Tilt the board to reach the goal, then share the level as a link.
 
 Built during SourceHacks V1 (Dec 12–13, 2026).

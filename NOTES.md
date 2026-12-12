@@ -26,7 +26,7 @@ Test machine used Linux x86-64 with an Intel N100 CPU. Node timings cover depth 
 
 ## Live site check (Dec 12, 2026)
 
-The GitHub Pages workflow deployed the site. Opened in Chrome on a Mac mini with an empty cache, the Mountain dusk sample became a solvable board (path length 203) 10.2 s after the click, including the model download from the Hugging Face CDN. The board then rendered at 60 fps, and the page reported no errors.
+The GitHub Pages workflow deployed the site. Opened in Chrome on a Mac mini with an empty cache, the Mountain dusk sample became a solvable board (path length 203) 10.2 s after the click, including the model download from the Hugging Face CDN. The board then rendered at 60 fps. A later check of the page, a sample level, and a shared link logged no uncaught errors and no failed requests.
 
 ## Remaining verification
 
