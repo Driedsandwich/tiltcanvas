@@ -24,6 +24,10 @@ Test machine used Linux x86-64 with an Intel N100 CPU. Node timings cover depth 
 | Production `dist/` | 28,445,289 bytes (28.45 MB), 19 files |
 | Largest build asset | 26.86 MB ONNX Runtime WebAssembly module, 6.69 MB gzip per Vite |
 
+## Live site check (Dec 12, 2026)
+
+The GitHub Pages workflow deployed the site. Opened in Chrome on a Mac mini with an empty cache, the Mountain dusk sample became a solvable board (path length 203) 10.2 s after the click, including the model download from the Hugging Face CDN. The board then rendered at 60 fps, and the page reported no errors.
+
 ## Remaining verification
 
-Hardware WebGPU, laptop GPU frame rate, physical-device orientation permissions, and the GitHub Pages deployment remain unverified. Chromium reported a SwiftShader WebGPU adapter. The worker selected WebAssembly and completed generation. The frame rate above used software WebGL.
+Hardware WebGPU on other GPUs, physical-device orientation permissions, and frame rates on low-end phones remain unverified. In the build test on the Linux machine, Chromium reported a SwiftShader WebGPU adapter, the worker selected WebAssembly and completed generation, and the 28.2 fps figure above used software WebGL.
