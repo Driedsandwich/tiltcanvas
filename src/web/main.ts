@@ -52,6 +52,7 @@ type WorkerMessage =
   | { id: number; type: 'error'; message: string }
 
 let phase: Phase = 'home'
+let route: Point[] = []
 let view: BoardView | undefined
 let worker: Worker | undefined
 let workerBusy = false
@@ -145,6 +146,7 @@ function showLevel(result: RepairResult, rise: boolean, focus = true) {
   active = result.level
   terrain = terrainFromLevel(active)
   view.setLevel(terrain, active.start, active.goal, result.path, depthImage)
+  route = result.path
   view.showDepth(viewingDepth)
   view.showRoute(showRoute)
   badge.textContent = result.changedCells
@@ -399,3 +401,11 @@ download.addEventListener('click', () => {
 
 window.addEventListener('hashchange', loadHash)
 loadHash()
+
+// Read-only state for browser automation and agents: phase, marble, goal, and the verified route (grid cells).
+;(window as unknown as { TiltCanvas: unknown }).TiltCanvas = {
+  state: () => ({
+    phase, elapsed, size: active?.size, start: active?.start, goal: active?.goal, path: route,
+    ball: ball ? { x: ball.x, z: ball.z, vx: ball.vx, vz: ball.vz } : undefined,
+  }),
+}

@@ -31,6 +31,7 @@ The first test run downloads the model. To run the rest of the suite without a n
 - Use **arrow keys** or **WASD** to tilt. With a mouse, drag the board in the direction you want to roll. On touch, use the joystick or enable motion controls and grant permission if prompted. Hold the device in a neutral position when enabling motion controls.
 - The timer starts with the first tilt. Use **Restart** to reset it, **Show path** for the verified route, or **Show depth** to swap the picture for its depth visualization.
 - **Easy mode** checks a lower uphill limit (0.24 in place of 0.42), repairs if needed, and slows the marble. Reduced-motion mode skips the rise and sweep and keeps framing steady.
+- For browser automation and agents, `window.TiltCanvas.state()` returns the phase, elapsed time, marble position and velocity, start, goal, and the verified route in grid cells. It only reads state.
 - **Share level** puts compressed Level JSON in a URL fragment. The link opens directly with a contour texture and plays without fetching the model. **Download level JSON** saves the same level for tools or editing.
 
 ## Privacy
