@@ -1,3 +1,4 @@
+import { env } from '@huggingface/transformers'
 import type { DepthEstimationPipeline } from '@huggingface/transformers'
 import { configureBrowserDepth, estimateDepth, loadEstimator } from './depth.js'
 
@@ -14,6 +15,22 @@ const worker = self as unknown as {
   postMessage: (message: unknown, transfer?: Transferable[]) => void
 }
 configureBrowserDepth()
+
+// Serve the ONNX Runtime files from this site. Transformers.js picks the build for the browser
+// (the plain one for older Safari) but points at a public CDN by default.
+const runtimes = {
+  asyncify: {
+    mjs: new URL('../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.mjs', import.meta.url).href,
+    wasm: new URL('../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.wasm', import.meta.url).href,
+  },
+  plain: {
+    mjs: new URL('../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs', import.meta.url).href,
+    wasm: new URL('../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm', import.meta.url).href,
+  },
+}
+const wasm = env.backends.onnx.wasm!
+wasm.wasmPaths = JSON.stringify(wasm.wasmPaths ?? '').includes('asyncify') ? runtimes.asyncify : runtimes.plain
+
 let estimator: DepthEstimationPipeline | undefined
 let backend: Device | undefined
 
