@@ -5,7 +5,10 @@ import { z } from 'zod'
 import { isSolvable, parseLevel, repairLevel } from '../lib/core/index.js'
 
 const server = new McpServer({ name: 'tiltcanvas', version: '1.0.0' })
-const levelInput = z.object({ level: z.record(z.string(), z.unknown()) })
+const levelInput = z.object({
+  level: z.record(z.string(), z.unknown())
+    .describe('Level v1: version (1), size, heights (size × size integers, row by row), start {x,z}, goal {x,z}, friction, parTime, sourceCredit. See schema/level.schema.json.'),
+}).strict()
 
 function respond(action) {
   return async input => {
@@ -20,7 +23,7 @@ function respond(action) {
 
 server.registerTool('image_to_level', {
   description: 'Generate a playable Level v1 from a local PNG or JPEG. The model runs locally.',
-  inputSchema: z.object({ path: z.string().min(1) }),
+  inputSchema: z.object({ path: z.string().min(1) }).strict(),
 }, respond(async ({ path }) => {
   const { imageToLevel } = await import('../lib/node/image.js')
   const result = await imageToLevel(path)
