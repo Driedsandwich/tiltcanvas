@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-The first test run downloads the model. To run the rest of the suite without a network connection once the npm dependencies are installed, use `TILTCANVAS_SKIP_MODEL=1 npm test`. The production site lives in `dist/`. Vite uses a relative base so it can be served under a subpath. To publish it on GitHub Pages, make the TiltCanvas directory the repository root and choose **GitHub Actions** as the Pages source. The included workflow builds, tests, and deploys when you push to `main` or launch it manually.
+The first test run downloads the model. To run the rest of the suite without a network connection once the npm dependencies are installed, use `TILTCANVAS_SKIP_MODEL=1 npm test`. The production site lives in `dist/`. Vite uses a relative base so it can be served under a subpath. To publish it on GitHub Pages, choose **GitHub Actions** as the Pages source. The included workflow builds, tests, and deploys when you push to `main` or launch it manually.
 
 ## How it works
 
@@ -89,6 +89,6 @@ See [the Level JSON Schema](schema/level.schema.json). Heights are row-major rou
 
 ## Limits and credits
 
-Depth is relative and the model can misread flat art, transparent areas, reflections, or perspective. The grid search verifies slope reachability. Particular routes may still take practice because the marble has momentum and can drift across a slope. WebGL 2 is required for rendering. Large shared links may be truncated by some messaging apps. Use the downloadable JSON to preserve the complete level.
+Depth is relative and the model can misread flat art, transparent areas, reflections, or perspective. The grid search verifies slope reachability. Particular routes may still take practice because the marble has momentum and can drift across a slope. WebGL 2 is required for rendering. Large shared links may be truncated by some messaging apps. The downloadable JSON preserves the complete level for the CLI, the MCP tools, and the library; the web game cannot open a JSON file.
 
 The three sample illustrations are original TiltCanvas art, generated with `npm run samples`. TiltCanvas is MIT-licensed. Depth Anything V2 Small comes from the Depth Anything authors and ONNX Community and uses Apache-2.0. The project uses Transformers.js, ONNX Runtime, Three.js, fflate, Sharp, Vite, Vitest, and the Model Context Protocol TypeScript SDK.
