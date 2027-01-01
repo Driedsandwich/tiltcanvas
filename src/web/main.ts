@@ -93,6 +93,9 @@ function home(message?: string, clearHash = true) {
   view?.dispose()
   view = undefined
   original = active = terrain = ball = depthImage = undefined
+  route = []
+  elapsed = 0
+  running = false
   landing.hidden = false
   studio.hidden = true
   if (dialog.open) dialog.close()
@@ -186,12 +189,21 @@ function frame(now: number) {
     if (!running) running = Math.hypot(tilt.x, tilt.z) > 0.04
     if (running) {
       elapsed += dt
-      ball = stepBall(ball, terrain, tilt, dt, { easy: easy.checked })
+      // Check each physics substep. At speed the marble can cross the entire goal in one frame.
+      const steps = Math.ceil(dt * 120)
+      const scale = active.size - 1
+      const options = { easy: easy.checked }
+      // Keep the usual end position when the frame ends inside the goal.
+      let finish: Ball | undefined
+      for (let i = 0; i < steps; i++) {
+        ball = stepBall(ball, terrain, tilt, dt / steps, options)
+        if (Math.hypot(ball.x - active.goal.x / scale, ball.z - active.goal.z / scale) <= GOAL_RADIUS) finish = ball
+      }
       const display = `${elapsed.toFixed(1)} s`
       if (timer.textContent !== display) timer.textContent = display
       if (ball.fallen) restartRun()
-      const scale = active.size - 1
-      if (Math.hypot(ball!.x - active.goal.x / scale, ball!.z - active.goal.z / scale) <= GOAL_RADIUS) {
+      else if (finish) {
+        ball = finish
         phase = 'won'
         const underPar = elapsed <= active.parTime
         element('end-note').textContent = underPar ? 'GOAL REACHED · UNDER PAR' : 'GOAL REACHED'
