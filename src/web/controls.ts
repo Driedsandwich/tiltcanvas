@@ -23,7 +23,8 @@ export function createControls(board: HTMLElement, joystick: HTMLElement, motion
   window.addEventListener('keydown', event => {
     const key = event.key.toLowerCase()
     if (!Object.hasOwn(keymap, key) || !active() || event.altKey || event.metaKey || event.ctrlKey ||
-        (event.target instanceof HTMLElement && event.target.matches('input, textarea, select, [contenteditable]'))) return
+        (event.target instanceof HTMLElement && event.target.id !== 'easy' &&
+          event.target.matches('input, textarea, select, [contenteditable]'))) return
     event.preventDefault()
     keys.add(key)
   })
